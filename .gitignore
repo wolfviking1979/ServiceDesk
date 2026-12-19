@@ -1,0 +1,76 @@
+# ===== .NET / Rider =====
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+.idea/
+*.DotSettings.user
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ===== Build results =====
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Oo]bj/
+[Bb]in/
+[Ll]og/
+[Ll]ogs/
+
+# ===== Visual Studio =====
+.vs/
+*.vspscc
+*.vssscc
+*.suo
+*.cache
+*.pdb
+*.ilk
+*.meta
+*.obj
+*.pch
+*.swp
+*~
+*.tmp
+*.log
+
+# ===== NuGet =====
+*.nupkg
+*.snupkg
+packages/
+*.nuget.props
+*.nuget.targets
+
+# ===== Environment / secrets =====
+.env
+.env.*
+appsettings.Development.json
+appsettings.Local.json
+*.secrets.json
+secrets.json
+
+# ===== Docker =====
+*.tar
+docker-compose.override.yml
+
+# ===== Database dumps (бэкапы) =====
+backups/
+*.sql
+*.dump
+*.bak
+
+# ===== IDE / OS =====
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
