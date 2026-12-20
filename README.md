@@ -263,6 +263,7 @@ volumes:
 ```
 
 ### Схема взаимодействия
+```text
 ┌─────────────────┐         ┌─────────────────┐
 │   api (8080)    │ ──────▶ │   db (5432)     │
 │  ServiceDesk    │  Host=db│   PostgreSQL 17 │
@@ -271,7 +272,7 @@ volumes:
         │
         ▼
   Swagger UI /api/health
-
+```
   Ключевое:
 
 api обращается к db по имени сервиса (Host=db), а не localhost.
