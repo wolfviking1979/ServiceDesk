@@ -82,6 +82,7 @@ ServiceDesk/
 
 ```json
 {"status":"Healthy","db":"Healthy","timestamp":"2026-12-20T08:55:12.5369428Z"}
+```
 
 ## Запуск
 ### Требования
