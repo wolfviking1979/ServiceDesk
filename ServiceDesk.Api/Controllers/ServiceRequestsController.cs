@@ -36,6 +36,7 @@ public class ServiceRequestsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<ServiceRequest>> Create(ServiceRequest request)
     {
+        request.CreatedAt = DateTime.UtcNow;
         _db.ServiceRequests.Add(request);
         await _db.SaveChangesAsync();
         return CreatedAtAction(nameof(GetById), new { id = request.Id }, request);
@@ -46,7 +47,13 @@ public class ServiceRequestsController : ControllerBase
     {
         if (id != request.Id) return BadRequest();
 
-        _db.Entry(request).State = EntityState.Modified;
+        var existing = await _db.ServiceRequests.FindAsync(id);
+        if (existing is null) return NotFound();
+
+        // Не даём перезаписать дату создания
+        request.CreatedAt = existing.CreatedAt;
+
+        _db.Entry(existing).CurrentValues.SetValues(request);
         await _db.SaveChangesAsync();
         return NoContent();
     }
